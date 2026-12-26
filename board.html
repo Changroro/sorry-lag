@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sorry, Lag! Leaderboard</title>
+<style>
+  @font-face { font-family: "Lilita One"; src: url(fonts/LilitaOne-Regular.ttf) }
+  @font-face { font-family: Nunito; src: url(fonts/Nunito.ttf); font-weight: 200 1000 }
+  :root { --ink: #140d0a; --stage: #24160e; --line: #74e0ff; --red: #ff4d33; --sun: #ffc04d; --paper: #fff8e8; --edge: .26em solid var(--ink) }
+  *, ::before, ::after { box-sizing: border-box; margin: 0 }
+  [hidden] { display: none !important }
+  html { background: radial-gradient(ellipse at top, #5f4839, var(--stage) 70%, #0c0806) }
+  html, body { height: 100%; overflow: hidden }
+  /* everything is in em, so the page scales like the game: 1em is 19.2px at 1920x1080 */
+  body { font: 900 min(1vw, 1.7778vh)/1 Nunito; color: var(--ink); font-variant-numeric: tabular-nums; display: flex; flex-direction: column; gap: 1.3em; padding: 1.5em 4em 3em }
+  body::before { content: ""; position: fixed; z-index: -1; inset: 1.2em; border: .18em solid var(--line) }
+  .out { color: var(--paper); -webkit-text-stroke: .2em var(--ink); paint-order: stroke fill }
+
+  #strip { flex: 0 0 8em; display: flex; align-items: center; justify-content: space-between; gap: 2em; padding: 0 2em; background: #0c0806; border: .16em solid var(--sun); border-radius: 1.6em; white-space: nowrap }
+  h1, #empty p:first-child, #party p { font-family: "Lilita One"; font-weight: 400 }
+  #strip h1 { font-size: 3.8em; color: var(--sun) }
+  #invite { font-size: 2.8em }
+  #live { display: flex; align-items: center; gap: 1em; font-size: 2.7em }
+  #live b { color: var(--sun) }
+  #lag { min-width: 6.2em; text-align: right }
+  #rank { min-width: 5em; padding: .4em .6em; text-align: center; background: var(--sun); border: .11em solid var(--ink); border-radius: .5em }
+
+  ol { flex: 1; min-height: 0; list-style: none; padding: 0; display: grid; grid-auto-rows: 1fr; gap: .55em }
+  li { display: grid; grid-template-columns: 3em 1fr 1fr 1fr; align-items: center; padding: 0 .6em; font-size: 2.6em; color: var(--paper); background: #140d0af0; border: .07em solid #926b43; border-radius: .4em }
+  li :nth-child(n+3) { text-align: right }
+  li.new { background: var(--sun); color: var(--ink) }
+  li.free { background: #140d0a99; border-style: dashed; color: #d3b89b }
+
+  #empty { position: fixed; left: 50%; top: 32em; transform: translate(-50%, -50%); padding: 3em 5em; display: grid; gap: 2em; text-align: center; white-space: nowrap; background: var(--paper); border: var(--edge); border-radius: 2em }
+  #empty p { font-size: 6em } #empty p + p { font-size: 3em }
+
+  #party { position: fixed; inset: 0; display: grid; place-items: center; overflow: hidden; background: rgba(14, 9, 7, .7) }
+  #party p { font-size: 9em; color: var(--sun); animation: pop .5s cubic-bezier(.2, 1.6, .4, 1) }
+  #party i { position: absolute; top: -3em; width: 1.6em; height: 1.6em; border: .22em solid var(--ink); border-radius: .4em; animation: fall 2.4s linear infinite backwards }
+  @keyframes pop { from { transform: scale(0) rotate(-8deg) } }
+  @keyframes fall { to { transform: translateY(64em) rotate(2turn) } }
+  @media (prefers-reduced-motion: reduce) { #party p { animation: none } #party i { display: none } }
+
+  #day { position: fixed; right: 4.4em; bottom: .6em; visibility: hidden; font: inherit; color: inherit; background: var(--paper); border: .16em solid var(--ink); border-radius: .6em; padding: .4em .9em; cursor: pointer }
+  #day.sure { background: var(--red) }
+  body { cursor: none } body.moving { cursor: default } .moving #day { visibility: visible }
+</style>
+<body hidden>
+<header id="strip">
+  <h1 class="out">SORRY, LAG!</h1>
+  <p id="invite" class="out">You are the lag. Come and play!</p>
+  <div id="live" hidden><span id="fight" class="out"></span><b id="lag" class="out"></b><span id="rank"></span></div>
+</header>
+<ol id="list"></ol>
+<div id="empty"><p>No scores yet</p><p>First place is yours to take.</p></div>
+<div id="party" role="status" hidden><p class="out">NEW FIRST PLACE!</p></div>
+<button id="day" type="button"></button>
+<script type="module" src="board.js"></script>
+</html>
